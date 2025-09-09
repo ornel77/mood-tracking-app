@@ -6,6 +6,7 @@ import cors from "cors"
 import authRoutes from "./routes/authRoutes.js"
 import userRoutes from "./routes/userRoutes.js"
 import moodRoutes from "./routes/moodRoutes.js"
+import { connectDB } from "./config/db.js"
 
 dotenv.config()
 const app = express()
@@ -27,4 +28,5 @@ app.use("/api/moods", moodRoutes)
 
 app.listen(PORT, () => {
     console.log(`listening to PORT ${PORT}`);
+    connectDB()
 })
