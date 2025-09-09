@@ -24,7 +24,7 @@ export const login = async (req, res) => {
     // create a token
     const token = signToken(user._id);
     // send it to the cookie
-    res.cookie("jwt", token, {
+    res.cookie("token", token, {
       maxAge: 7 * 24 * 60 * 60 * 1000, //7d in millieseconds
       httpOnly: true, //prevent XSS attack
       sameSite: "strict", //prevent CSRF
@@ -41,7 +41,10 @@ export const login = async (req, res) => {
   }
 };
 
-export const logout = async (req, res) => {};
+export const logout = async (req, res) => {
+    res.clearCookie("token");
+  res.status(200).json({ success: true, message: "logout successfully" });
+};
 
 export const signup = async (req, res) => {
   const { email, password } = req.body;
